@@ -1,0 +1,76 @@
+{
+  "name": "@mosetta/experiments",
+  "version": "0.0.1",
+  "license": "MIT",
+  "description": "Work with A/B/C experiments, audience rules and weighted rollouts in mosetta.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mosetta/experiments.git"
+  },
+  "exports": {
+    "./*": "./tiles/*/*.component.tsx"
+  },
+  "mosetta": {
+    "title": "Experiments",
+    "description": "Work with A/B/C experiments, audience rules and weighted rollouts in mosetta.",
+    "permissions": [
+      {
+        "name": "@mosetta/experiments.manage",
+        "target": "project",
+        "title": "Manage experiments",
+        "about": "Create experiments, edit audience rules and change rollouts"
+      }
+    ]
+  },
+  "dependencies": {
+    "@mosetta/core": "0.0.61-stage.20261217121546",
+    "@mosetta/react": "0.0.61-stage.20261217121546",
+    "@mosetta/server-action": "0.0.61-stage.20261217121546",
+    "@mosetta/settings": "0.0.61-stage.20261217121546",
+    "@mosetta/ui": "0.0.61-stage.20261217121546",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@mosetta/cli": "0.0.61-stage.20261217121546",
+    "@mosetta/di": "0.0.61-stage.20261217121546",
+    "@mosetta/runtime": "0.0.61-stage.20261217121546",
+    "@mosetta/testing": "0.0.11-stage.20261217121546",
+    "@types/node": "26.6.10",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "jsdom": "26.1.0",
+    "oxlint": "1.95.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7",
+    "zod": "3.25.76"
+  },
+  "scripts": {
+    "lint": "oxlint src tiles test tools scripts",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "build": "mosetta build --root .",
+    "test": "pnpm lint && pnpm typecheck && pnpm test:unit && node tools/checkBuild.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "tiles",
+    "site-pages.json",
+    "tsconfig.json"
+  ],
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=24"
+  },
+  "pnpm": {
+    "overrides": {
+      "react": "19.2.0",
+      "react-dom": "19.2.0",
+      "scheduler": "0.27.0"
+    }
+  },
+  "type": "module"
+}

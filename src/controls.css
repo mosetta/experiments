@@ -1,0 +1,30 @@
+.exp-controls {
+  --theme-background: var(--nc-surface);
+  --theme-text: var(--nc-ink);
+  --theme-primary: var(--nc-accent);
+  --theme-primary-text: var(--nc-accent-ink);
+  --theme-muted: var(--nc-surface-2);
+  --theme-muted-text: var(--nc-muted);
+  --theme-border: var(--nc-border);
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  color: var(--nc-ink);
+}
+
+.exp-controls label {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.exp-controls input:focus-visible {
+  border-color: var(--nc-accent-border);
+  background: var(--nc-surface-2);
+  box-shadow: none;
+}
+
+.exp-controls [role="alert"] {
+  color: var(--nc-danger);
+}
