@@ -130,6 +130,7 @@ describe('Project database and action boundary', () => {
 
   it.each([2, 35])('uses one SQL query per list and selector batch with %i experiments', async (size) => {
     using env = new ActionTestEnv(actions, { projectAccess, caller: manager });
+    const migrate = vi.spyOn(env.sqlite!, 'migrate');
     const missingIds: string[] = [];
     for (let i = 0; i < size; i++) {
       const key = 'exp_' + i;
@@ -143,5 +144,6 @@ describe('Project database and action boundary', () => {
     const assignments = await env.invoke(selectToken, { ...input, missingIds }, { caller: null });
     expect(Object.keys(assignments.data!.variants)).toHaveLength(size);
     expect(query).toHaveBeenCalledTimes(1);
+    expect(migrate).toHaveBeenCalledTimes(1);
   });
 });

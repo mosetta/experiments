@@ -1,6 +1,6 @@
 {
   "name": "@mosetta/experiments",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "license": "MIT",
   "description": "Work with A/B/C experiments, audience rules and weighted rollouts in mosetta.",
   "repository": {
@@ -24,8 +24,9 @@
   },
   "dependencies": {
     "@mosetta/core": "0.0.61-stage.20261217121546",
+    "@mosetta/db-kit": "0.0.2-stage.20261217211035",
     "@mosetta/react": "0.0.61-stage.20261217121546",
-    "@mosetta/server-action": "0.0.61-stage.20261217121546",
+    "@mosetta/server-action": "0.0.61-stage.20261217211035",
     "@mosetta/settings": "0.0.61-stage.20261217121546",
     "@mosetta/ui": "0.0.61-stage.20261217121546",
     "react": "19.2.0",

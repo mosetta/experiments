@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.5
+
+- Migrate `ExperimentStore` to `@mosetta/db-kit` (`DocumentCollection` and `withStoreErrors`) and the memoized `IDatabase.migrate()` path in `@mosetta/server-action`.
+
 ## 0.0.4
 
 - Keep the page inside a narrow Workbench: the workspace padding no longer widens it past the viewport.
