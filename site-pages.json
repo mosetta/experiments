@@ -1,16 +1,16 @@
 {
   "format": 1,
   "palette": "@mosetta/experiments",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "entries": [
     {
       "kind": "pages",
       "name": "workbenchExperiments",
       "document": {
         "id": "workbenchExperiments",
-        "reference": "@mosetta/editor@0.0.157/page",
+        "reference": "@mosetta/editor@0.0.159/page",
         "pattern": "/workbench/experiments",
-        "fallback": "@mosetta/editor@0.0.157/hostFallback",
+        "fallback": "@mosetta/editor@0.0.159/hostFallback",
         "settings": {
           "versions": {
             "shared": {
@@ -39,7 +39,7 @@
             "children": [
               {
                 "id": "experiments",
-                "reference": "@mosetta/experiments@0.0.1/experiments",
+                "reference": "@mosetta/experiments@0.0.2/experiments",
                 "settings": {},
                 "children": []
               }

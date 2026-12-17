@@ -17,7 +17,7 @@ describe('Tile previews', () => {
       vi.stubGlobal('fetch', fetch);
       const errors = vi.spyOn(console, 'error');
       try {
-        await using view = await renderTile(tile, { previewMode, reference: '@mosetta/experiments@0.0.1/' + name });
+        await using view = await renderTile(tile, { previewMode, reference: '@mosetta/experiments@0.0.2/' + name });
         await view.flush(6);
         expect(errors).not.toHaveBeenCalled();
         expect(fetch).not.toHaveBeenCalled();
@@ -87,7 +87,7 @@ it('resolves experimentKeys against this release and updates the editor draft wi
   const parent = new DiContainer();
   const draft = { experiment: '', defaultBranch: 'A' };
   const update = vi.fn();
-  const reference = '@mosetta/experiments@0.0.1/VariantSwitch';
+  const reference = '@mosetta/experiments@0.0.2/VariantSwitch';
   const id = '@mosetta/experiments:pricing_split';
   parent.registerValueOfToken(SETTINGS_DRAFT_TOKEN, {
     update, snapshot: () => draft, subscribe: () => () => {},
@@ -98,7 +98,7 @@ it('resolves experimentKeys against this release and updates the editor draft wi
   });
   await view.flush(6);
   expect(view.actionCalls[0]).toMatchObject({
-    fullId: '@mosetta/experiments@0.0.1/experiments/server', actionName: 'experimentKeys',
+    fullId: '@mosetta/experiments@0.0.2/experiments/server', actionName: 'experimentKeys',
   });
   await view.click('[data-test-id="variant-switch-experiment"]');
   const option = view.document.querySelector('[role="option"][data-value="' + id + '"]');
