@@ -1,6 +1,7 @@
 /**
  * @ui-surface workbench.experiments — Experiment management
  * @ui-case workbench.experiments.rollout — Edit traffic weights, audience filters and QA links
+ * @ui-case workbench.experiments.results — Read exposures and conversions of each branch for a period and a goal
  */
 import { useState } from 'react';
 import { defineComponentSide, useIsPreviewMode, useRoute } from '@mosetta/react';
@@ -10,9 +11,10 @@ import '@mosetta/ui/button.css';
 import '@mosetta/ui/input.css';
 import '@mosetta/ui/select.css';
 import '@mosetta/ui/platform-theme.css';
-import { BRANCHES, type IExperiment } from '../../src/experiment';
+import { BRANCHES, PREFIX, type IExperiment } from '../../src/experiment';
 import { listToken } from '../../src/tokens';
 import { ExperimentForm, newExperiment } from './form';
+import { ExperimentResults, ResultTable, useExperimentResults } from './results';
 import '../../src/controls.css';
 import './experiments.css';
 
@@ -21,9 +23,12 @@ function NewExperiment({ back }: { back: string }) {
   return <ExperimentForm initial={initial} back={back} />;
 }
 
-function Summary({ item, path }: { item: IExperiment; path: string }) {
+function Summary({ item, path, results }: {
+  item: IExperiment; path: string; results: ReturnType<typeof useExperimentResults>;
+}) {
+  const result = results.state === 'ready' ? results.results?.results.find(({ reference }) => reference === PREFIX + item.key) : undefined;
   return (
-    <article className="exp-panel">
+    <article className="exp-panel" data-test-id="experiment-card">
       <div className="exp-row">
         <h2>{item.key}</h2>
         <span className="exp-status" data-status={item.status}>{item.status}</span>
@@ -35,7 +40,20 @@ function Summary({ item, path }: { item: IExperiment; path: string }) {
         {BRANCHES.map((branch) => <span key={branch}>{branch}&nbsp;{item.weights[branch]}%</span>)}
         <a href={path + '?edit=' + item.key} aria-label={'Edit ' + item.key}>Edit</a>
       </div>
+      {result && <ResultTable result={result} item={item} window={results.window} goal={results.goal} />}
     </article>
+  );
+}
+
+function ExperimentList({ items, path }: { readonly items: readonly IExperiment[]; readonly path: string }) {
+  const results = useExperimentResults(items);
+  return (
+    <>
+      <ExperimentResults results={results} />
+      <div className="exp-cards">
+        {items.map((item) => <Summary item={item} key={item.key} path={path} results={results} />)}
+      </div>
+    </>
   );
 }
 
@@ -65,9 +83,7 @@ function Workspace() {
             Publish the page once. You can then change traffic weights here.</p>
         </section>
       )}
-      <div className="exp-cards">
-        {list.serverData.map((item) => <Summary item={item} key={item.key} path={path} />)}
-      </div>
+      <ExperimentList items={list.serverData} path={path} />
     </>
   );
 }

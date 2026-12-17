@@ -12,6 +12,12 @@ An MIT palette for weighted A/B/C experiments and audience targeting. It uses th
 
 A visitor keeps a stable bucket for each experiment key and salt. When weights change, only surplus buckets move. Rotating the salt starts a fresh distribution. The project database stores the assignment map and experiment definitions. Visitor IDs are never persisted there.
 
+## Read results
+
+Open **Experiments** to see every branch of every experiment: its share of traffic, the exposures counted by telemetry, daily visitors and, once you pick a goal event, the exposed visitors who reached it and their conversion rate. The table comes from the Telemetry palette over MQL; without that palette the page says so and experiments keep running.
+
+An exposure is counted each time a visitor is shown a page with the experiment. QA preview links are marked and left out. The page reports a small sample while a branch has fewer than 100 exposed visitors or 30 conversions and names no leader then. A conversion counts when it happens on the day of the exposure.
+
 All active audience rules must match. Country codes require a host country signal. Language matching honors the highest preference and accepts language prefixes such as `fr` for `fr-CA`. Device classification uses the user agent. UTM values match exactly. Sign-in comes from the host. A missing signal, audience mismatch or inactive status leaves the switch on its default. Use project permissions for access control since a preview can request any branch.
 
 ## Actions and permissions

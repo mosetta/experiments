@@ -1,6 +1,6 @@
 {
   "name": "@mosetta/experiments",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "license": "MIT",
   "description": "Work with A/B/C experiments, audience rules and weighted rollouts in mosetta.",
   "repository": {

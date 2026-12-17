@@ -1,7 +1,7 @@
 {
   "format": 1,
   "palette": "@mosetta/experiments",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "entries": [
     {
       "kind": "pages",
@@ -39,7 +39,7 @@
             "children": [
               {
                 "id": "experiments",
-                "reference": "@mosetta/experiments@0.0.2/experiments",
+                "reference": "@mosetta/experiments@0.0.3/experiments",
                 "settings": {},
                 "children": []
               }
