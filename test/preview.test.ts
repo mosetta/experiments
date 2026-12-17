@@ -40,6 +40,7 @@ describe('Tile previews', () => {
     expect(view.actionCalls).toHaveLength(1);
     expect(view.text()).toContain('New experiment');
     expect(view.query('[data-test-id="experiment-new"]')?.getAttribute('href')).toContain('?new');
+    expect(view.query('[data-test-id="experiment-results"]')).toBeNull();
   });
 });
 

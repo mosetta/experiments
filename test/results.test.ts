@@ -94,6 +94,18 @@ describe('Experiment results in Workbench', () => {
   const provider = (data: unknown) => ({ point: RESULTS_POINT, results: [{ palette: '@mosetta/telemetry', action: 'experimentResults', ok: true, data }] });
   const table = '[data-test-id="experiment-results-table"]';
 
+  it('asks nothing and shows no panel while the list is empty', async () => {
+    const point = client(() => ({ point: RESULTS_POINT, results: [] }));
+    const errors = vi.spyOn(console, 'error');
+    await using view = await renderTile(workspace, { actions: { listExperiments: () => [] }, diOverrides: point.overrides });
+    await view.flush(8);
+    expect(errors).not.toHaveBeenCalled();
+    expect(view.text()).toContain('Compare two or three branches');
+    expect(view.text()).not.toContain('Loading results');
+    expect(view.query('[data-test-id="experiment-results"]')).toBeNull();
+    expect(point.queries).toHaveLength(0);
+  });
+
   it('keeps the list working and says so when no palette answers', async () => {
     const point = client(() => ({ point: RESULTS_POINT, results: [] }));
     const errors = vi.spyOn(console, 'error');
@@ -101,7 +113,7 @@ describe('Experiment results in Workbench', () => {
     await view.flush(8);
     expect(errors).not.toHaveBeenCalled();
     expect(view.text()).toContain('pricing_split');
-    expect(view.text()).toContain('Telemetry is not connected. Experiments keep running');
+    expect(view.text()).toContain('Telemetry is not connected for this site. Experiments keep running');
     expect(view.query(table)).toBeNull();
     expect(view.query('[data-test-id="experiment-new"]')).not.toBeNull();
     expect(point.queries).toHaveLength(1);

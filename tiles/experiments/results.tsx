@@ -7,7 +7,7 @@ import {
   type IExperimentResult, type IResults, type IResultsQuery,
 } from '../../src/results';
 
-type TResultsState = 'loading' | 'missing' | 'failed' | 'ready';
+type TResultsState = 'idle' | 'loading' | 'missing' | 'failed' | 'ready';
 
 /** Reads every experiment of the screen in one extension point request. Without Telemetry it reports that and nothing else. */
 export function useExperimentResults(items: readonly IExperiment[]) {
@@ -20,12 +20,14 @@ export function useExperimentResults(items: readonly IExperiment[]) {
   const failure = point.status === 'error' ? point.error : answered.find(({ ok }) => !ok)?.error;
   const state: TResultsState = point.status === 'success'
     ? results ? 'ready' : answered.length ? 'failed' : 'missing'
-    : point.status === 'error' ? 'failed' : 'loading';
+    : point.status === 'error' ? 'failed' : point.status === 'idle' ? 'idle' : 'loading';
   return { window, setWindow, goal, setGoal, goals: results?.goals ?? [], state, failure, results };
 }
 
 export function ExperimentResults({ results }: { readonly results: ReturnType<typeof useExperimentResults> }) {
   const { state, goals, window, setWindow, goal, setGoal, failure } = results;
+  // Nothing to ask about yet: an empty list shows its own advice above.
+  if (state === 'idle') return null;
   return (
     <section className="exp-panel" data-test-id="experiment-results" aria-busy={state === 'loading'}>
       <div className="exp-row">
@@ -41,7 +43,7 @@ export function ExperimentResults({ results }: { readonly results: ReturnType<ty
       </div>
       {state === 'loading' && <p role="status">Loading results…</p>}
       {state === 'missing' && (
-        <p role="note">Telemetry is not connected. Experiments keep running; results appear once the Telemetry palette is installed and its collector is configured.</p>
+        <p role="note">Telemetry is not connected for this site. Experiments keep running; results appear once the Telemetry palette is on and its collector is configured.</p>
       )}
       {state === 'failed' && (
         <p role="note">Telemetry did not answer{failure ? ` (${failure.code})` : ''}. Experiments keep running. Open the page again later.</p>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.4
+
+- Keep the page inside a narrow Workbench: the workspace padding no longer widens it past the viewport.
+- Ask nothing and show no results panel while the list is empty.
+- Say that telemetry is not connected for this site when no palette answers.
+
 ## 0.0.3
 
 - Show exposures, visitors and conversions of each branch on the Experiments page for a period and a goal event, read from the Telemetry palette over MQL. A small sample is reported as such and the page works without telemetry.

@@ -1,4 +1,5 @@
 .exp-workspace {
+  box-sizing: border-box;
   width: min(100%, 980px);
   margin-inline: auto;
   padding: clamp(14px, 3vw, 36px);
@@ -47,7 +48,7 @@
 .exp-bar span:nth-child(2) { background: var(--nc-info); }
 .exp-bar span:nth-child(3) { background: var(--nc-purple); }
 
-.exp-table-wrap { overflow-x: auto; }
+.exp-table-wrap { overflow-x: auto; min-width: 0; }
 .exp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .exp-table th, .exp-table td {
   padding: 6px 10px;
