@@ -8,6 +8,7 @@ import { overrideValue, renderTile } from '@mosetta/testing';
 import { describe, expect, it, vi } from 'vitest';
 import workspace from '../tiles/experiments/experiments.component';
 import link from '../tiles/experimentsLink/experimentsLink.component';
+import showcase from '../tiles/experimentsShowcase/experimentsShowcase.component';
 import variantSwitch from '../tiles/VariantSwitch/VariantSwitch.component';
 
 describe('Tile previews', () => {
@@ -32,6 +33,7 @@ describe('Tile previews', () => {
 
   checkPreview('experiments', workspace);
   checkPreview('experimentsLink', link);
+  checkPreview('experimentsShowcase', showcase);
   checkPreview('VariantSwitch', variantSwitch);
 
   it('opens the managed list and loads a single project query', async () => {

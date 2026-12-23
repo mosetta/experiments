@@ -1,0 +1,34 @@
+{
+  "id": "home",
+  "reference": "@mosetta/editor@0.0.159/page",
+  "pattern": "/",
+  "fallback": "@mosetta/editor@0.0.159/hostFallback",
+  "ssr": true,
+  "meta": {
+    "title": "Mosetta Experiments — A/B/C Rollouts & VariantSwitch Palette",
+    "description": "Work with A/B/C experiments, audience targeting rules, and weighted server-side rollouts in Mosetta."
+  },
+  "settings": {
+    "versions": {
+      "shared": {
+        "react": { "singleton": true },
+        "react-dom": { "singleton": true },
+        "scheduler": { "singleton": true },
+        "@mosetta/di": { "singleton": true },
+        "@mosetta/runtime": { "singleton": true }
+      }
+    }
+  },
+  "children": [
+    {
+      "id": "experiments-showcase",
+      "reference": "@mosetta/experiments@0.0.5/experimentsShowcase",
+      "children": [],
+      "settings": {
+        "cabinetOrigin": "https://platform.mosetta.link",
+        "docsOrigin": "https://docs.mosetta.dev",
+        "projectOrigin": "https://experiments.mosetta.link"
+      }
+    }
+  ]
+}
